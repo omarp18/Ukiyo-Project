@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Manrope", sans-serif;
+}
+
+:root {
+  --color-sand: #fdfbf7;
+  --color-sand-strong: #f7efe4;
+  --color-navy: #122c72;
+  --color-coral: #ff7f6f;
+  --color-coral-strong: #eb6858;
+  --color-turquoise: #93ddd8;
+  --color-turquoise-strong: #57c8c1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-sand);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.hero-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background:
+    radial-gradient(circle at top left, rgba(147, 221, 216, 0.4), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 127, 111, 0.16), transparent 30%),
+    rgba(255, 255, 255, 0.65);
+  box-shadow: 0 30px 80px rgba(18, 44, 114, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.hero-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(18, 44, 114, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 44, 114, 0.03) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent 95%);
+  pointer-events: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
